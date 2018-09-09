@@ -1,3 +1,4 @@
+TO BE COMPLETED.
 Binary Format
 
 Every data has an index byte that describes the type or length of it.
