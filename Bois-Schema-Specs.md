@@ -1,5 +1,50 @@
+
 TO BE COMPLETED.
-Binary Format
+
+# Bios Binary Format
+Bois binary format is pretty straight forward. BOIS stands for **B**inary **O**bject **I**ndexed **S**erializer.  Even tough the overall structure doesn't follow any specific rule, it still can be categorized as indexed sequential data format, hence the *indexed* word in name.
+Being indexed means that there is an index byte before every object. This index byte contains information about the the data that comes after it. It can even contain data by in itself. To know how continue reading.
+# The Specs
+There are several type of index bytes that depending on the type of data that is going to be stored are used as the index byte.
+### Index Bytes
+**IB1 - Nullable**: Generally used if the object/number is nullable.
+
+    index byte: [0_{null-flag}_0_0_0_0_0_0]
+
+**IB2 - Embed-able Nullable**: Generally used if the object/number is nullable and can be small enough to be embedded.
+
+    index byte: [{embedded-flag}_{null-flag}_0_0_0_0_0_0]
+    followed by optional data: [0_0_0_0_0_0_0_0]
+
+**IB3 - Embed-able Nullable Signed Number**: Used for signed numbers which is nullable and can be small enough to be embedded.
+
+    index byte: [{embedded-flag}_{null-flag}_{negative-flag}_0_0_0_0_0]
+    followed by optional data: [0_0_0_0_0_0_0_0]
+
+**IB4 - Embed-able Not-Null Signed Number**: Used for signed numbers which can not be null and can be small enough to be embedded.
+
+    index byte: [{embedded-flag}_{negative-flag}_0_0_0_0_0]
+    followed by optional data: [0_0_0_0_0_0_0_0]
+
+**IB5 - Embed-able Nullable Unsigned Number**: Used for unsigned numbers which can be null and can be small enough to be embedded.
+
+    index byte: [{embedded-flag}_{null-flag}_0_0_0_0_0]
+    followed by optional data: [0_0_0_0_0_0_0_0]
+
+**IB6 - Embed-able Not-Null Unsigned Number**: Used for unsigned numbers which can not be null and can be small enough to be embedded.
+
+    index byte: [{embedded-flag}_0_0_0_0_0_0]
+    followed by optional data: [0_0_0_0_0_0_0_0]
+
+### More on Index Bytes
+If you have noticed, some of these index bytes have same structure. I've done this to simplify the process of writing the program.
+But we still need more info about these bytes which is the the amount of data that be embedded. Before that Lets see how to embed data in index byte.
+#### Embedding In Index Byte
+If the number that is going to be stored is small enough it can be stored in the index byte by merging the number and the flags.
+The flags should be preserved at all times. Any misusing the embedded flag may lead to invalid data and the rest of process will fail.
+First we have to know how much data can our data store. For example Int32 is type of IB4 which can store any number in 0...63 range.
+
+
 
 Every data has an index byte that describes the type or length of it.
 
@@ -166,18 +211,4 @@ public static void Serialize(SampleClass obj, BinaryWriter writer)
         writer.Write(strBytes);
     }
  
- 
- 
- 
- 
 }
-
-
-
-
-
-
-
- 
- 
-
