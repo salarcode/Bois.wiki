@@ -10,31 +10,37 @@ There are several type of index bytes that depending on the type of data that is
 **IB1 - Nullable**: Generally used if the object/number is nullable.
 
     index byte: [0_{null-flag}_0_0_0_0_0_0]
+    embedable integer: none
 
 **IB2 - Embed-able Nullable**: Generally used if the object/number is nullable and can be small enough to be embedded.
 
     index byte: [{embedded-flag}_{null-flag}_0_0_0_0_0_0]
     followed by optional data: [0_0_0_0_0_0_0_0]
+    embedable integer: 0..63
 
 **IB3 - Embed-able Nullable Signed Number**: Used for signed numbers which is nullable and can be small enough to be embedded.
 
     index byte: [{embedded-flag}_{null-flag}_{negative-flag}_0_0_0_0_0]
     followed by optional data: [0_0_0_0_0_0_0_0]
+    embedable integer: 0..31
 
 **IB4 - Embed-able Not-Null Signed Number**: Used for signed numbers which can not be null and can be small enough to be embedded.
 
-    index byte: [{embedded-flag}_{negative-flag}_0_0_0_0_0]
+    index byte: [{embedded-flag}_{negative-flag}_0_0_0_0_0_0]
     followed by optional data: [0_0_0_0_0_0_0_0]
+    embedable integer: 0..63
 
 **IB5 - Embed-able Nullable Unsigned Number**: Used for unsigned numbers which can be null and can be small enough to be embedded.
 
-    index byte: [{embedded-flag}_{null-flag}_0_0_0_0_0]
+    index byte: [{embedded-flag}_{null-flag}_0_0_0_0_0_0]
     followed by optional data: [0_0_0_0_0_0_0_0]
+    embedable integer: 0..63
 
 **IB6 - Embed-able Not-Null Unsigned Number**: Used for unsigned numbers which can not be null and can be small enough to be embedded.
 
-    index byte: [{embedded-flag}_0_0_0_0_0_0]
+    index byte: [{embedded-flag}_0_0_0_0_0_0_0]
     followed by optional data: [0_0_0_0_0_0_0_0]
+    embedable integer: 0..127
 
 ### More on Index Bytes
 If you have noticed, some of these index bytes have same structure. I've done this to simplify the process of writing the program.
