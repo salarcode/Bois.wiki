@@ -50,25 +50,41 @@ If the number that is going to be stored is small enough it can be stored in the
 The flags should be preserved at all times. Any misuse of the embedded flag may lead to invalid data.
 First we have to know how much data can can be stored. For example `Int32` is type of IB4 which can store any number in 0...63 range.
 
-As an example of a Unsinged Integer imagine we want to store number 50. Since the datatype is `uint` and is not nullable it falls into *IB6* category. Because 50 is smaller than IB6 embeddable range it can be stored in the index byte. Finally because the number is embeded we have to set the flag.
-`50 decimal = [00110010] byte`
-`IB6` `Embedded flag = [10000000]`
+As an example of a Unsinged Integer imagine we want to store number 50. Since the datatype is `uint` and is not nullable it falls into *IB6* category. Because 50 is smaller than IB6 embeddable range it can be stored in the index byte. Finally because the number is embeded we have to set the flag.<br>
+`50 decimal = [00110010] byte`<br>
+`IB6` `Embedded flag = [10000000]`<br>
 Final byte = `[10110010]`
 
-Now imagine that we want to save the same number 50 but this time the data type is a nullable signed integer `int?`. This type falls into IB3 category which the largest embedable number is 31 so that means we cannot embed 50 into index byte. This is how it is stored.
-`50 decimal = [00110010] byte`
-`IB3` `Not null not embeded signed number flag = [00000000]`
-Final bytes = `[0000000][00110010]`
+Now imagine that we want to save the same number 50 but this time the data type is a nullable signed integer `int?`. This type falls into IB3 category which the largest embedable number is 31 so that means we cannot embed 50 into index byte. This is how it is stored.<br>
+`50 decimal = [00110010] byte`<br>
+`IB3` `Not null not embeded signed number flag = [00000000]`<br>
+Final bytes = `[0000000][00110010]`<br>
 In here the first byte is index flag which its flags are not enabled and the second byte is the number itself.
 
 Same process should be done while reading data. As the first step we have to determine the datatable from the schema, then decide which index bytes category it belongs to and finally check the flags and read the data and seperated it from any flags.
 
 
-### Data Types
-This section descirbes the category and also the structure of every data type supported by the serializer.
+### Primitive Data Types
+This section descirbes the category and also the structure of simple data types supported by the serializer.
+
+#### byte or unsigned byte
+Category: `IB4`<br>
+Structure: None.
+
+#### byte? or nullable unsigned byte
+Category: `IB4`<br>
+Structure: None.
+
+#### sbyte or signed byte
+Category: `IB4`<br>
+Structure: None.
+
+#### sbyte? or nullable signed byte
+Category: `IB4`<br>
+Structure: None.
 
 #### int or signed integer
-Category: `IB4`
+Category: `IB4`<br>
 Structure: None.
 
 #### int? or nullable signed integer
@@ -83,8 +99,15 @@ Structure: None.
 
 #### ulong or unsigned big integer
 
-#### uulong? or nullable unsigned big integer
+#### ulong? or nullable unsigned big integer
 
+#### int16 or short or signed small integer
+
+#### int16? or nullable short or nullable signed small integer
+
+#### uint16 or short or unsigned small integer
+
+#### uint16? or nullable short or nullable unsigned small integer
 
 
 ------------------------
