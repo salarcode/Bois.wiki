@@ -130,7 +130,9 @@ Structure: `ushort?`.
 This section describes the types that require a simple structure in addition to the category.
 
 #### string
-&nbsp;&nbsp;Structure: `[data-length : uint?][string-data-encoded]`
+&nbsp;&nbsp; Structure: `[data-length : uint?][string-data-encoded]`
+&nbsp;&nbsp; String Data: Byte-Array.
+&nbsp;&nbsp; Note: Encoding string to byte-array is done throught utf8 encoder by default.
 
 #### double or 64-bit floating-point
 &nbsp;&nbsp; Structure: `[data-length : uint][double-variable-data]`<br>
