@@ -130,20 +130,28 @@ Structure: `ushort?`.
 This section describes the types that require a simple structure in addition to the category.
 
 #### string
-&nbsp;&nbsp; Structure: `[data-length : uint?][string-data-encoded]`
-&nbsp;&nbsp; String Data: Byte-Array.
+&nbsp;&nbsp; Structure: `[data-length : uint?][string-data-encoded : byte-array]`<br>
+&nbsp;&nbsp; String Data: Byte-Array.<br>
 &nbsp;&nbsp; Note: Encoding string to byte-array is done throught utf8 encoder by default.
 
 #### double or 64-bit floating-point
-&nbsp;&nbsp; Structure: `[data-length : uint][double-variable-data]`<br>
-&nbsp;&nbsp; Data Format: Double value is converted to 8 bytes and only low values with actual data stored.<br>
+&nbsp;&nbsp; Structure: `[data-length : uint][double-variable-data : byte-array]`<br>
+&nbsp;&nbsp; Data Format: Double value is converted to 16 bytes and only low values with actual data stored.<br>
 &nbsp;&nbsp; TODO: explain.
 
 #### double? or nullable 64-bit floating-point
-&nbsp;&nbsp; Structure: `[data-length : uint?][]`
+&nbsp;&nbsp; Structure: `[data-length : uint?][double-variable-data : byte-array]`<br>
+&nbsp;&nbsp; Data Format: Same as `double`
 
+#### decimal or 128-bit floating-point
+&nbsp;&nbsp; Structure: `[data-length : uint][double-variable-data : byte-array]`<br>
+&nbsp;&nbsp; Data Format: Double value is converted to 8 bytes and only low values with actual data stored.<br>
+&nbsp;&nbsp; TODO: explain.
 
-
+#### decimal? or nullable 128-bit floating-point
+&nbsp;&nbsp; Structure: `[data-length : uint?][double-variable-data : byte-array]`<br>
+&nbsp;&nbsp; Data Format: Double value is converted to 8 bytes and only low values with actual data stored.<br>
+&nbsp;&nbsp; TODO: explain.
 
 
 
