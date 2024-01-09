@@ -1,7 +1,7 @@
 
 TO BE COMPLETED.
 
-# Bios Binary Format
+# Bois Binary Format
 Bois binary format is pretty straight forward. BOIS stands for **B**inary **O**bject **I**ndexed **S**erializer.  Even tough the overall structure doesn't follow any specific rule, it still can be categorized as indexed sequential data format, hence the *indexed* word in name.
 Being indexed means that there is an index byte before every object. This index byte contains information about the the data that comes after it. It can even contain data by in itself. To know how continue reading.
 # The Specs
